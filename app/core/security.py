@@ -1,0 +1,17 @@
+from fastapi import Header, HTTPException
+
+
+API_KEY = "SECRET123"
+ADMIN_KEY = "ADMIN123"
+
+
+
+def verify_api_key(x_api_key: str = Header(...)):
+    if x_api_key not in (API_KEY, ADMIN_KEY):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid API Key",
+        )
+
+    return x_api_key
+
